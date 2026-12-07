@@ -1,4 +1,6 @@
 
+/* CHEF ARENA 0.4 */
+
 * {
     box-sizing: border-box;
 }
@@ -38,6 +40,7 @@ button, a {
     text-decoration: none;
     font: inherit;
     cursor: pointer;
+    transition: background .2s;
 }
 
 button:hover, a:hover {
@@ -46,6 +49,7 @@ button:hover, a:hover {
 
 button:disabled {
     opacity: .45;
+    cursor: not-allowed;
 }
 
 header {
@@ -64,7 +68,7 @@ header h2, header p {
     margin: 0;
 }
 
-/* MENÚ PRINCIPAL */
+/* MENU PRINCIPAL */
 
 .menu {
     display: flex;
@@ -92,7 +96,7 @@ nav a:first-child {
     font-weight: bold;
 }
 
-/* PERSONALIZACIÓN */
+/* PERSONALIZACION */
 
 .personalizacion {
     display: grid;
@@ -125,17 +129,19 @@ input, select {
 #personaje-3d {
     height: 65vh;
     min-height: 320px;
+    overflow: hidden;
+    border-radius: 14px;
 }
 
 canvas {
     display: block;
 }
 
-/* ESCENARIO DEL JUEGO */
+/* ESCENARIO */
 
 #zona-juego {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-columns: minmax(0, 1fr) 290px;
     gap: 12px;
 }
 
@@ -145,20 +151,25 @@ canvas {
 }
 
 #escenario-3d {
-    height: 60vh;
+    height: 65vh;
     min-height: 320px;
     overflow: hidden;
     border-radius: 12px;
+    border: 1px solid #927343;
 }
 
-/* RECETA AL COSTADO */
+/* RECETA */
 
 #panel-receta {
-    background: #24252a;
+    background: linear-gradient(
+        160deg, #282b30, #17191d
+    );
     border: 1px solid #927343;
     border-radius: 12px;
-    padding: 15px;
+    padding: 16px;
     overflow: auto;
+    max-height: 65vh;
+    font-size: 16px;
 }
 
 #panel-receta h2 {
@@ -170,9 +181,14 @@ canvas {
     padding: 0;
 }
 
+#panel-receta ol {
+    padding-left: 20px;
+}
+
 #panel-receta li {
     padding: 6px 0;
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 #panel-receta ul li:before {
@@ -192,7 +208,8 @@ canvas {
 /* TEMPORIZADOR GENERAL */
 
 #temporizador {
-    font-size: 36px;
+    font-size: 42px;
+    font-weight: 800;
     color: #ffe0a0;
     font-variant-numeric: tabular-nums;
 }
@@ -210,12 +227,13 @@ canvas {
     left: 50%;
     transform: translateX(-50%);
     background: #111e;
-    padding: 9px;
+    padding: 10px;
     border-radius: 8px;
     text-align: center;
     pointer-events: none;
     max-width: 95%;
     width: max-content;
+    z-index: 5;
 }
 
 #notificacion {
@@ -223,7 +241,7 @@ canvas {
     color: #ffe0a0;
 }
 
-/* INVENTARIO Y PREPARACIONES */
+/* INVENTARIO */
 
 section#panel-acciones,
 section#panel-coccion,
@@ -245,6 +263,15 @@ section#panel-coccion,
     padding: 10px;
     border: 1px solid #666;
     border-radius: 8px;
+    background: #303238;
+    font-size: 15px;
+}
+
+#acciones-disponibles button {
+    background: #d9ac58;
+    color: #17130c;
+    font-weight: bold;
+    padding: 14px 20px;
 }
 
 .preparado, .lista {
@@ -255,15 +282,21 @@ section#panel-coccion,
     border-color: #ff6464 !important;
 }
 
-/* COCCIÓN, TIENDA Y NIVELES */
+/* COCCION */
 
-#temporizadores-coccion,
+#temporizadores-coccion {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(180px, 260px)
+    );
+    gap: 12px;
+}
+
 #productos-tienda,
 #lista-niveles {
     display: grid;
     grid-template-columns: repeat(
-        auto-fit,
-        minmax(180px, 1fr)
+        auto-fit, minmax(180px, 1fr)
     );
     gap: 12px;
 }
@@ -274,7 +307,11 @@ section#panel-coccion,
     background: #202126;
     border: 1px solid #555;
     padding: 15px;
-    border-radius: 10px;
+    border-radius: 12px;
+}
+
+.tarjeta-coccion {
+    background: #191c20;
 }
 
 .barra-coccion {
@@ -299,7 +336,8 @@ section#panel-coccion,
 }
 
 .tiempo-coccion {
-    font-size: 24px;
+    font-size: 26px;
+    font-weight: bold;
 }
 
 /* CONTROLES */
@@ -314,6 +352,7 @@ dialog {
     color: white;
     border: 1px solid #927343;
     border-radius: 12px;
+    max-width: 90%;
 }
 
 dialog::backdrop {
@@ -329,7 +368,14 @@ dialog::backdrop {
     background: #35583d;
 }
 
-/* ADAPTACIÓN A CELULARES */
+#entregar-plato {
+    margin-top: 15px;
+    background: #d9ac58;
+    color: #17130c;
+    font-weight: bold;
+}
+
+/* CELULARES */
 
 @media (max-width: 760px) {
 
@@ -349,6 +395,7 @@ dialog::backdrop {
     #panel-receta {
         padding: 8px;
         font-size: 12px;
+        max-height: 48vh;
     }
 
     #panel-receta li {
@@ -361,6 +408,10 @@ dialog::backdrop {
 
     #escenario-3d {
         height: 48vh;
+    }
+
+    #temporizador {
+        font-size: 28px;
     }
 
     #controles-moviles {
