@@ -1,4 +1,7 @@
 
+/* CHEF ARENA 0.2 */
+/* CONFIGURACIÓN GENERAL */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,21 +9,27 @@
 }
 
 :root {
-    --dorado: #e8b85c;
-    --dorado-claro: #ffe0a0;
-    --negro: #111111;
-    --blanco: #ffffff;
+    --dorado: #d9ac58;
+    --dorado-claro: #ffe1a3;
+    --fondo: #101114;
+    --panel: #1d2025;
+    --borde: #41434a;
+    --texto: #f5f5f5;
+    --gris: #a6a9b0;
+    --verde: #43c77a;
+    --rojo: #e54b4b;
+    --naranja: #f5a623;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: radial-gradient(
         ellipse at top,
-        #40301c,
-        #171717 50%,
-        #080808
+        #352b20,
+        #17191d 45%,
+        #0b0c0e
     );
-    color: var(--blanco);
+    color: var(--texto);
     min-height: 100vh;
 }
 
@@ -28,109 +37,313 @@ body {
     display: none !important;
 }
 
-/* MENÚ PRINCIPAL */
-
-.menu {
+.pantalla {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px 20px;
+    min-height: 100dvh;
+    padding: 24px;
 }
 
-.logo {
-    font-size: 85px;
-    margin-bottom: 15px;
-    filter: drop-shadow(0 0 20px #e8b85555);
+h1, h2, h3 {
+    font-weight: 700;
 }
 
-h1 {
-    font-size: clamp(40px, 8vw, 75px);
-    color: var(--dorado);
-    letter-spacing: 6px;
-    text-shadow: 0 0 25px #e8b85544;
-    margin-bottom: 10px;
+p {
+    line-height: 1.6;
 }
 
-.subtitulo {
-    font-size: 20px;
-    color: var(--dorado-claro);
-    letter-spacing: 2px;
-    margin-bottom: 20px;
+button, input, select {
+    font-family: inherit;
 }
 
-.descripcion {
-    max-width: 450px;
-    color: #bbbbbb;
-    font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 30px;
+button {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 /* BOTONES */
 
-.botones {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-    max-width: 340px;
-}
-
 button {
-    font-family: inherit;
-    padding: 16px 20px;
-    background: #202020;
-    border: 1px solid #94713e;
+    padding: 14px 22px;
+    background: #25272c;
     color: var(--dorado-claro);
-    border-radius: 10px;
-    font-size: 15px;
+    border: 1px solid #76603d;
+    border-radius: 9px;
+    font-size: 14px;
     font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s ease;
-    touch-action: manipulation;
+    transition: 0.2s;
 }
 
-button:hover {
-    background: #3d3020;
+button:hover:not(:disabled) {
+    background: #3d3426;
     border-color: var(--dorado);
-    transform: translateY(-2px);
+    box-shadow: 0 0 15px #d9ac5822;
 }
 
-button:active {
+button:active:not(:disabled) {
     transform: scale(0.97);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--dorado);
+    outline-offset: 3px;
 }
 
 .boton-principal {
     background: linear-gradient(
         135deg,
-        #ffe0a0,
-        #c58a2c
+        #ffe1a3,
+        #c18a35
     );
-    color: #17120a;
-    font-size: 22px;
+    color: #17130c;
     border: none;
-    box-shadow: 0 5px 25px #e8b85533;
+    font-size: 19px;
+    box-shadow: 0 5px 25px #d9ac5825;
 }
 
-.boton-principal:hover {
-    background: #ffdb8b;
+.boton-principal:hover:not(:disabled) {
+    background: #ffe1a3;
+}
+
+/* MENÚ PRINCIPAL */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.logo {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.menu h1 {
+    color: var(--dorado);
+    font-size: clamp(38px, 7vw, 80px);
+    letter-spacing: 7px;
+    text-shadow: 0 0 35px #d9ac5833;
+}
+
+.subtitulo {
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--dorado-claro);
+    margin: 12px 0;
+}
+
+.descripcion {
+    color: var(--gris);
+    max-width: 550px;
+    line-height: 1.7;
+    margin: 15px auto 25px;
+    text-align: center;
+}
+
+.botones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 350px;
+}
+
+.botones button {
+    min-height: 50px;
 }
 
 footer {
-    margin-top: 35px;
+    margin-top: 25px;
+    color: #777b83;
     font-size: 12px;
-    color: #888888;
 }
 
-/* PANTALLA DEL JUEGO */
+/* BARRA SUPERIOR */
+
+.barra-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 22px;
+    background: #1a1c20;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.barra-superior h2 {
+    color: var(--dorado);
+    font-size: clamp(16px, 2.5vw, 25px);
+    letter-spacing: 2px;
+}
+
+.monedas {
+    background: #30281a;
+    color: var(--dorado-claro);
+    padding: 12px 18px;
+    border: 1px solid #8d703b;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* PERSONALIZACIÓN DEL PERSONAJE */
+
+.personalizacion {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.vista-personaje {
+    background: radial-gradient(
+        ellipse at center,
+        #44474e,
+        #24262b 55%,
+        #141518
+    );
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+#personaje-3d {
+    width: 100%;
+    height: 65vh;
+    min-height: 400px;
+    position: relative;
+    touch-action: none;
+}
+
+#personaje-3d canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.rotacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+    background: #191b20;
+}
+
+.rotacion span {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.rotacion button {
+    font-size: 24px;
+    padding: 8px 18px;
+}
+
+.opciones-personaje {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--panel);
+    padding: 25px;
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+}
+
+.opciones-personaje h2 {
+    color: var(--dorado);
+    margin-bottom: 10px;
+}
+
+.opciones-personaje label {
+    color: var(--gris);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    color: white;
+    background: #111317;
+    border: 1px solid #494c53;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+select option {
+    background: #202226;
+    color: white;
+}
+
+input[type="range"] {
+    accent-color: var(--dorado);
+}
+
+.opciones-personaje button {
+    margin-top: 5px;
+}
+
+/* TIENDA */
+
+.productos-tienda {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.producto-tienda {
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.producto-tienda img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.producto-tienda h3 {
+    color: var(--dorado-claro);
+    margin: 12px 0;
+}
+
+.producto-tienda p {
+    color: var(--gris);
+    margin-bottom: 15px;
+}
+
+.producto-tienda button {
+    width: 100%;
+}
+
+/* PANTALLA DE COMPETENCIA */
 
 #pantalla-juego {
-    width: 100%;
-    min-height: 100vh;
-    padding: 15px;
+    padding: 12px;
+    background: #101114;
 }
 
 #informacion-juego {
@@ -139,42 +352,62 @@ footer {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    background: #191919;
-    padding: 18px;
-    border: 1px solid #94713e;
-    border-radius: 12px;
+    padding: 15px 22px;
+    background: #1a1c20;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
     margin-bottom: 12px;
 }
 
 #nivel {
     color: var(--dorado);
+    font-size: 21px;
+}
+
+#fase {
+    color: var(--gris);
+    font-size: 14px;
+    margin-top: 4px;
 }
 
 #temporizador {
-    font-size: 22px;
+    font-size: clamp(30px, 5vw, 48px);
     font-weight: bold;
-    color: #ffcf70;
+    font-variant-numeric: tabular-nums;
+    color: var(--dorado-claro);
+    letter-spacing: 3px;
 }
 
-#receta {
-    color: #ffffff;
+#temporizador.urgente {
+    color: var(--rojo);
+    animation: parpadeo 1s infinite;
+}
+
+@keyframes parpadeo {
+    50% {
+        opacity: 0.5;
+    }
 }
 
 #participantes {
-    color: #bbbbbb;
+    color: var(--gris);
 }
 
 /* ESCENARIO 3D */
 
-#escenario-3d {
+#zona-juego {
+    position: relative;
     width: 100%;
-    height: 65vh;
-    min-height: 250px;
-    background: #292929;
-    border: 1px solid #94713e;
+    border: 1px solid #45474c;
     border-radius: 12px;
     overflow: hidden;
-    position: relative;
+}
+
+#escenario-3d {
+    width: 100%;
+    height: 70vh;
+    min-height: 400px;
+    background: #272a2f;
     touch-action: none;
 }
 
@@ -184,19 +417,172 @@ footer {
     height: 100%;
 }
 
+/* RECETA PERMANENTE */
+
+#panel-receta {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 245px;
+    max-height: calc(100% - 70px);
+    overflow-y: auto;
+    padding: 18px;
+    background: rgba(20, 22, 26, 0.94);
+    border: 1px solid #8b7248;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #0005;
+    z-index: 5;
+}
+
+.etiqueta {
+    font-size: 11px;
+    color: var(--dorado);
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+#imagen-receta {
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+#imagen-receta img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+}
+
+#receta {
+    font-size: 21px;
+    color: var(--dorado-claro);
+    margin: 12px 0;
+}
+
+#panel-receta h3 {
+    font-size: 13px;
+    color: var(--gris);
+    margin: 12px 0 8px;
+    text-transform: uppercase;
+}
+
+#lista-receta {
+    list-style: none;
+}
+
+#lista-receta li {
+    font-size: 13px;
+    padding: 7px 0;
+    border-bottom: 1px solid #ffffff12;
+}
+
+#lista-receta li::before {
+    content: "○";
+    margin-right: 9px;
+    color: #92969e;
+}
+
+#lista-receta li.recogido {
+    color: var(--verde);
+}
+
+#lista-receta li.recogido::before {
+    content: "✓";
+    color: var(--verde);
+}
+
+#progreso-receta {
+    font-size: 12px;
+    color: var(--dorado);
+    margin-top: 12px;
+}
+
+#pasos-receta {
+    padding-left: 18px;
+    color: #c4c7ce;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#pasos-receta li {
+    margin-bottom: 6px;
+}
+
+/* MENSAJES INTERNOS */
+
+#notificacion {
+    position: absolute;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 85%;
+    background: rgba(20, 22, 25, 0.95);
+    border: 1px solid var(--dorado);
+    border-radius: 10px;
+    padding: 14px 22px;
+    color: white;
+    text-align: center;
+    z-index: 20;
+    pointer-events: none;
+}
+
+#mensaje-fase {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 30px;
+    background: rgba(15, 16, 18, 0.96);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    text-align: center;
+    z-index: 25;
+    pointer-events: none;
+}
+
+#titulo-fase {
+    color: var(--dorado);
+    font-size: clamp(22px, 4vw, 38px);
+    margin-bottom: 12px;
+}
+
+#descripcion-fase {
+    color: #ddd;
+}
+
+#ayuda-interaccion {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 10px 16px;
+    background: #111d;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+    pointer-events: none;
+}
+
 /* INVENTARIO */
 
 #inventario {
-    background: #191919;
-    border: 1px solid #94713e;
-    border-radius: 12px;
-    padding: 15px;
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
     margin: 12px 0;
 }
 
 #inventario h3 {
     color: var(--dorado);
-    margin-bottom: 10px;
+    font-size: 15px;
+    margin-bottom: 12px;
 }
 
 #ingredientes {
@@ -206,9 +592,162 @@ footer {
 }
 
 .ingrediente {
-    background: #333333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    min-height: 75px;
     padding: 10px;
+    background: #2b2e34;
+    border: 1px solid #484b51;
     border-radius: 8px;
+    font-size: 12px;
+}
+
+.ingrediente img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.ingrediente.preparado {
+    border-color: var(--verde);
+}
+
+.ingrediente.quemado {
+    border-color: var(--rojo);
+}
+
+/* TEMPORIZADORES DE COCCIÓN */
+
+#panel-coccion,
+#panel-acciones {
+    padding: 18px;
+    margin: 12px 0;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
+#panel-coccion h3,
+#panel-acciones h3 {
+    color: var(--dorado);
+    margin-bottom: 15px;
+}
+
+#temporizadores-coccion {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+    gap: 12px;
+}
+
+.tarjeta-coccion {
+    padding: 15px;
+    background: #111317;
+    border: 1px solid #45474e;
+    border-radius: 10px;
+}
+
+.tarjeta-coccion h4 {
+    margin-bottom: 10px;
+    color: white;
+}
+
+.tiempo-coccion {
+    font-size: 25px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    color: var(--dorado);
+    margin: 10px 0;
+}
+
+.barra-coccion {
+    height: 12px;
+    background: #363940;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progreso-coccion {
+    height: 100%;
+    width: 0%;
+    background: var(--naranja);
+    transition: width 0.2s linear;
+}
+
+.estado-crudo {
+    color: #ed9999;
+}
+
+.estado-cocinando {
+    color: var(--naranja);
+}
+
+.estado-listo {
+    color: var(--verde);
+}
+
+.estado-sobrecocido {
+    color: var(--naranja);
+}
+
+.estado-quemado {
+    color: var(--rojo);
+}
+
+.tarjeta-coccion.lista {
+    border-color: var(--verde);
+    box-shadow: 0 0 15px #43c77a22;
+}
+
+.tarjeta-coccion.lista .progreso-coccion {
+    background: var(--verde);
+}
+
+.tarjeta-coccion.quemada {
+    border-color: var(--rojo);
+}
+
+.tarjeta-coccion.quemada .progreso-coccion {
+    background: var(--rojo);
+}
+
+.tarjeta-coccion button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ACCIONES DE COCINA */
+
+#acciones-disponibles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#acciones-disponibles button {
+    flex: 1 1 150px;
+    min-height: 45px;
+}
+
+#entregar-plato {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 18px;
+    background: linear-gradient(
+        135deg,
+        #54cf83,
+        #25894c
+    );
+    color: #092716;
+    border: none;
+    font-size: 17px;
 }
 
 /* CONTROLES PARA CELULAR */
@@ -218,7 +757,7 @@ footer {
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    margin: 15px 0;
+    padding: 12px;
     touch-action: none;
     user-select: none;
 }
@@ -231,45 +770,321 @@ footer {
 #controles-moviles button {
     min-width: 55px;
     min-height: 55px;
+    padding: 12px;
     font-size: 20px;
+    background: #282b31;
 }
 
 #interactuar {
-    background: #c58a2c;
-    color: #111111;
+    background: var(--dorado) !important;
+    color: #111 !important;
     font-size: 14px !important;
+    min-width: 180px !important;
+}
+
+/* NIVELES */
+
+#lista-niveles {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.tarjeta-nivel {
+    background: var(--panel);
+    padding: 25px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+.tarjeta-nivel h3 {
+    color: var(--dorado);
+    margin-bottom: 12px;
+}
+
+.tarjeta-nivel p {
+    color: var(--gris);
+    margin-bottom: 15px;
+}
+
+.tarjeta-nivel button {
+    width: 100%;
+}
+
+.tarjeta-nivel.bloqueado {
+    opacity: 0.55;
+}
+
+/* INSTRUCCIONES */
+
+.contenido-instrucciones {
+    max-width: 850px;
+    margin: auto;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.contenido-instrucciones h2 {
+    color: var(--dorado);
+    font-size: 21px;
+    margin: 22px 0 10px;
+}
+
+.contenido-instrucciones p {
+    color: #c4c7ce;
+    line-height: 1.8;
+}
+
+/* CONFIGURACIÓN */
+
+#pantalla-configuracion .opciones-personaje {
+    max-width: 550px;
+    margin: auto;
+}
+
+/* RESULTADOS DEL JURADO */
+
+#pantalla-resultados {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+#pantalla-resultados h1 {
+    color: var(--dorado);
+    font-size: clamp(30px, 6vw, 55px);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+#resultado-plato {
+    color: var(--dorado-claro);
+}
+
+#resultado-puntuacion {
+    font-size: 65px;
+    color: var(--dorado);
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+#evaluacion-jurado,
+#clasificacion,
+#recompensa {
+    max-width: 650px;
+    margin: 20px auto;
+    background: var(--panel);
+    padding: 20px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+#pantalla-resultados button {
+    margin: 8px;
+}
+
+.fila-clasificacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.fila-clasificacion.jugador {
+    color: var(--dorado);
+    background: #d9ac5810;
+}
+
+#recompensa {
+    color: var(--dorado-claro);
+}
+
+/* DIÁLOGO INTERNO */
+
+dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    color: white;
+    background: #1d2025;
+    border: 1px solid var(--dorado);
+    border-radius: 15px;
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: #000b;
+    backdrop-filter: blur(4px);
+}
+
+dialog h2 {
+    color: var(--dorado);
+    margin-bottom: 15px;
+}
+
+dialog p {
+    color: var(--gris);
+    margin-bottom: 20px;
+}
+
+dialog button {
+    width: 100%;
+    margin-top: 10px;
 }
 
 /* ADAPTACIÓN A CELULARES */
 
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 768px) {
 
-    h1 {
-        letter-spacing: 3px;
-    }
-
-    .logo {
-        font-size: 65px;
-    }
-
-    .subtitulo {
-        font-size: 16px;
-    }
-
-    #informacion-juego {
-        font-size: 13px;
+    .pantalla {
         padding: 12px;
     }
 
+    .menu h1 {
+        letter-spacing: 3px;
+    }
+
+    .subtitulo {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+
+    .logo {
+        font-size: 50px;
+    }
+
+    .barra-superior {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .barra-superior button {
+        padding: 10px;
+    }
+
+    .personalizacion {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #personaje-3d {
+        height: 48vh;
+        min-height: 300px;
+    }
+
+    .opciones-personaje {
+        padding: 18px;
+    }
+
+    #informacion-juego {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    #nivel {
+        font-size: 17px;
+    }
+
+    #fase {
+        font-size: 11px;
+    }
+
+    #participantes {
+        font-size: 12px;
+    }
+
+    #temporizador {
+        font-size: 30px;
+    }
+
     #escenario-3d {
-        height: 45vh;
+        height: 55vh;
+        min-height: 320px;
+    }
+
+    #panel-receta {
+        top: 8px;
+        right: 8px;
+        width: 145px;
+        max-height: 65%;
+        padding: 10px;
+    }
+
+    #receta {
+        font-size: 15px;
+        margin: 8px 0;
+    }
+
+    .etiqueta {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    #imagen-receta img {
+        height: 65px;
+    }
+
+    #lista-receta li {
+        font-size: 11px;
+        padding: 4px 0;
+    }
+
+    #panel-receta h3 {
+        font-size: 10px;
+        margin: 8px 0;
+    }
+
+    #pasos-receta {
+        font-size: 10px;
+    }
+
+    #progreso-receta {
+        font-size: 10px;
+    }
+
+    #ayuda-interaccion {
+        font-size: 10px;
     }
 
     #controles-moviles {
         display: flex;
     }
 
-    #temporizador {
-        font-size: 18px;
+    .ingrediente {
+        min-width: 70px;
+        min-height: 60px;
+        font-size: 11px;
+    }
+
+    .contenido-instrucciones {
+        padding: 18px;
+    }
+
+    #resultado-puntuacion {
+        font-size: 45px;
+    }
+}
+
+@media (pointer: coarse) {
+    #controles-moviles {
+        display: flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
     }
 }
