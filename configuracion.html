@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Configuración | Chef Arena</title>
+
+    <link rel="stylesheet" href="arena-v03.css">
+
+</head>
+
+<body data-page="configuracion">
+
+    <main id="menu-principal" hidden></main>
+
+    <section id="pantalla-configuracion"
+             class="pantalla"
+             hidden>
+
+        <header>
+
+            <a href="index.html">
+                ← VOLVER AL MENÚ
+            </a>
+
+            <h2>CONFIGURACIÓN</h2>
+
+        </header>
+
+        <div class="form"
+             style="max-width:600px; margin:auto;">
+
+            <h2>Gráficos</h2>
+
+            <label for="calidad">
+
+                Calidad gráfica
+
+            </label>
+
+            <select id="calidad">
+
+                <option value="baja">
+                    Baja — mayor rendimiento
+                </option>
+
+                <option value="media" selected>
+                    Media — equilibrada
+                </option>
+
+                <option value="alta">
+                    Alta — mayor calidad visual
+                </option>
+
+            </select>
+
+
+            <h2>Sonido</h2>
+
+            <label for="volumen">
+
+                Volumen general
+
+            </label>
+
+            <input type="range"
+                   id="volumen"
+                   min="0"
+                   max="100"
+                   value="70">
+
+
+            <button onclick="guardarConfiguracion()">
+
+                GUARDAR CONFIGURACIÓN
+
+            </button>
+
+            <p id="mensaje-configuracion"></p>
+
+            <a href="index.html">
+
+                VOLVER AL MENÚ
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <script type="module" src="arena-v03.js"></script>
+
+</body>
+
+</html>
