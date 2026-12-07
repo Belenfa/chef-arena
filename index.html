@@ -1,16 +1,25 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Chef Arena</title>
+
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <main id="menu-principal" class="menu">
+    <!-- MENÚ PRINCIPAL -->
+
+    <main id="menu-principal" class="menu pantalla">
 
         <div class="logo">👨‍🍳</div>
 
@@ -21,96 +30,547 @@
         </p>
 
         <p class="descripcion">
-            Busca tus ingredientes, prepara tu plato,
-            compite contra otros chefs y demuestra
-            que eres el mejor.
+            Elige tus ingredientes, domina los tiempos
+            de cocción y demuestra tu talento culinario.
         </p>
 
         <div class="botones">
 
-            <button class="boton-principal" onclick="iniciarJuego()">
-                ▶ JUGAR
+            <button class="boton-principal"
+                    onclick="iniciarJuego()">
+                JUGAR
             </button>
 
             <button onclick="seleccionarPersonaje()">
-                👤 SELECCIONAR PERSONAJE
+                PERSONALIZAR CHEF
+            </button>
+
+            <button onclick="mostrarTienda()">
+                TIENDA
             </button>
 
             <button onclick="mostrarNiveles()">
-                🏆 NIVELES
+                NIVELES
             </button>
 
             <button onclick="mostrarInstrucciones()">
-                📖 CÓMO JUGAR
+                CÓMO JUGAR
             </button>
 
             <button onclick="mostrarConfiguracion()">
-                ⚙ CONFIGURACIÓN
+                CONFIGURACIÓN
             </button>
 
         </div>
 
-        <footer>
-            Chef Arena | Versión 0.1
-        </footer>
+        <footer>Chef Arena | Versión 0.2</footer>
 
     </main>
 
-    <!-- Pantalla del videojuego -->
 
-    <section id="pantalla-juego" hidden>
+    <!-- PERSONALIZACIÓN DEL PERSONAJE -->
 
-        <div id="informacion-juego">
+    <section id="pantalla-personaje"
+             class="pantalla"
+             hidden>
 
-            <h2 id="nivel">Nivel 1</h2>
+        <header class="barra-superior">
 
-            <p id="temporizador">
-                Tiempo: 05:00
-            </p>
+            <button onclick="volverMenu()">
+                ← Volver
+            </button>
 
-            <p id="receta">
-                Plato asignado: Pendiente
-            </p>
+            <h2>PERSONALIZAR CHEF</h2>
 
-            <p id="participantes">
-                Participantes: 4
-            </p>
+            <div class="monedas">
+                🪙 <span class="saldo">500</span>
+            </div>
+
+        </header>
+
+        <div class="personalizacion">
+
+            <div class="vista-personaje">
+
+                <div id="personaje-3d"></div>
+
+                <div class="rotacion">
+
+                    <button onclick="girarPersonaje(-1)">
+                        ↶
+                    </button>
+
+                    <span>Girar personaje</span>
+
+                    <button onclick="girarPersonaje(1)">
+                        ↷
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="opciones-personaje">
+
+                <h2>Tu chef</h2>
+
+                <label for="nombre-chef">Nombre</label>
+
+                <input id="nombre-chef"
+                       maxlength="20"
+                       placeholder="Nombre de tu chef">
+
+                <label for="genero">Personaje</label>
+
+                <select id="genero">
+                    <option value="masculino">
+                        Masculino
+                    </option>
+                    <option value="femenino">
+                        Femenino
+                    </option>
+                </select>
+
+                <label for="piel">Tono de piel</label>
+
+                <select id="piel">
+                    <option value="#f1c7a5">Claro</option>
+                    <option value="#c9956c">Medio</option>
+                    <option value="#925e3d">Moreno</option>
+                    <option value="#573521">Oscuro</option>
+                </select>
+
+                <label for="cabello">Cabello</label>
+
+                <select id="cabello">
+                    <option value="#201810">Negro</option>
+                    <option value="#69452d">Castaño</option>
+                    <option value="#d7b46a">Rubio</option>
+                    <option value="#963e24">Pelirrojo</option>
+                </select>
+
+                <label for="uniforme">Uniforme</label>
+
+                <select id="uniforme">
+                    <option value="#ffffff">Blanco clásico</option>
+                    <option value="#222222">Negro elegante</option>
+                    <option value="#a62e35">Rojo</option>
+                    <option value="#254b83">Azul</option>
+                </select>
+
+                <label for="gorro">Gorro</label>
+
+                <select id="gorro">
+                    <option value="clasico">Clásico</option>
+                    <option value="moderno">Moderno</option>
+                    <option value="ninguno">Sin gorro</option>
+                </select>
+
+                <button class="boton-principal"
+                        onclick="guardarPersonaje()">
+                    GUARDAR PERSONAJE
+                </button>
+
+                <button onclick="mostrarTienda()">
+                    VER TIENDA
+                </button>
+
+            </div>
 
         </div>
 
-        <div id="escenario-3d"></div>
+    </section>
+
+
+    <!-- TIENDA -->
+
+    <section id="pantalla-tienda"
+             class="pantalla"
+             hidden>
+
+        <header class="barra-superior">
+
+            <button onclick="volverMenu()">
+                ← Volver
+            </button>
+
+            <h2>TIENDA DE CHEFS</h2>
+
+            <div class="monedas">
+                🪙 <span class="saldo">500</span>
+            </div>
+
+        </header>
+
+        <p class="descripcion">
+            Personaliza tu chef utilizando monedas
+            obtenidas en las competencias.
+        </p>
+
+        <div id="productos-tienda"
+             class="productos-tienda">
+        </div>
+
+    </section>
+
+
+    <!-- PANTALLA DE COMPETENCIA -->
+
+    <section id="pantalla-juego"
+             class="pantalla"
+             hidden>
+
+        <header id="informacion-juego">
+
+            <div>
+
+                <h2 id="nivel">Nivel 1</h2>
+
+                <p id="fase">
+                    Selección de ingredientes
+                </p>
+
+            </div>
+
+            <div id="temporizador">
+                01:00
+            </div>
+
+            <div id="participantes">
+                4 participantes
+            </div>
+
+            <button onclick="solicitarSalida()">
+                Salir
+            </button>
+
+        </header>
+
+
+        <!-- ESCENARIO TRIDIMENSIONAL -->
+
+        <div id="zona-juego">
+
+            <div id="escenario-3d"></div>
+
+
+            <!-- RECETA PERMANENTE -->
+
+            <aside id="panel-receta">
+
+                <span class="etiqueta">
+                    PLATO ASIGNADO
+                </span>
+
+                <div id="imagen-receta"></div>
+
+                <h2 id="receta">
+                    Receta
+                </h2>
+
+                <h3>Ingredientes</h3>
+
+                <ul id="lista-receta"></ul>
+
+                <p id="progreso-receta">
+                    0 ingredientes recogidos
+                </p>
+
+                <h3>Preparación</h3>
+
+                <ol id="pasos-receta"></ol>
+
+            </aside>
+
+
+            <!-- MENSAJES INTERNOS -->
+
+            <div id="notificacion"
+                 role="status"
+                 hidden>
+            </div>
+
+            <div id="mensaje-fase"
+                 hidden>
+
+                <h2 id="titulo-fase"></h2>
+
+                <p id="descripcion-fase"></p>
+
+            </div>
+
+            <div id="ayuda-interaccion">
+                WASD para caminar · E para interactuar
+            </div>
+
+        </div>
+
+
+        <!-- INVENTARIO -->
 
         <div id="inventario">
 
-            <h3>🛒 Mi carrito</h3>
+            <h3>🛒 Mis ingredientes</h3>
 
             <div id="ingredientes"></div>
 
         </div>
+
+
+        <!-- TEMPORIZADORES INDIVIDUALES -->
+
+        <section id="panel-coccion" hidden>
+
+            <h3>Preparaciones en curso</h3>
+
+            <div id="temporizadores-coccion"></div>
+
+        </section>
+
+
+        <!-- ACCIONES DE COCINA -->
+
+        <section id="panel-acciones" hidden>
+
+            <h3 id="titulo-acciones">
+                Estación de cocina
+            </h3>
+
+            <div id="acciones-disponibles"></div>
+
+        </section>
+
+
+        <!-- CONTROLES TÁCTILES -->
 
         <div id="controles-moviles">
 
             <button id="arriba">▲</button>
 
             <div>
+
                 <button id="izquierda">◀</button>
+
                 <button id="abajo">▼</button>
+
                 <button id="derecha">▶</button>
+
             </div>
 
             <button id="interactuar">
-                Recoger ingrediente
+                INTERACTUAR
             </button>
 
         </div>
 
-        <button onclick="volverMenu()">
-            Volver al menú
+        <button id="entregar-plato"
+                onclick="entregarPlato()"
+                hidden>
+
+            ENTREGAR PLATO AL JURADO
+
         </button>
 
     </section>
 
+
+    <!-- NIVELES -->
+
+    <section id="pantalla-niveles"
+             class="pantalla"
+             hidden>
+
+        <header class="barra-superior">
+
+            <button onclick="volverMenu()">
+                ← Volver
+            </button>
+
+            <h2>COMPETENCIAS</h2>
+
+        </header>
+
+        <div id="lista-niveles"></div>
+
+    </section>
+
+
+    <!-- INSTRUCCIONES -->
+
+    <section id="pantalla-instrucciones"
+             class="pantalla"
+             hidden>
+
+        <header class="barra-superior">
+
+            <button onclick="volverMenu()">
+                ← Volver
+            </button>
+
+            <h2>CÓMO JUGAR</h2>
+
+        </header>
+
+        <div class="contenido-instrucciones">
+
+            <h2>1. Recibe tu receta</h2>
+
+            <p>
+                Cada participante recibe un plato.
+                Tu receta estará visible durante
+                toda la competencia.
+            </p>
+
+            <h2>2. Busca tus ingredientes</h2>
+
+            <p>
+                Tienes 60 segundos para recorrer
+                el supermercado y recoger los productos.
+            </p>
+
+            <h2>3. Prepara y cocina</h2>
+
+            <p>
+                Dispones de cinco minutos para cortar,
+                preparar, cocinar y emplatar.
+            </p>
+
+            <h2>4. Controla la cocción</h2>
+
+            <p>
+                Cada preparación tiene su propio tiempo.
+                Retira los alimentos cuando estén listos
+                para evitar que se quemen.
+            </p>
+
+            <h2>5. Utiliza los hornos</h2>
+
+            <p>
+                Los hornos están en un sector independiente.
+                Deberás desplazarte para utilizarlos.
+            </p>
+
+            <h2>6. Presenta tu plato</h2>
+
+            <p>
+                Entrega tu preparación antes de que
+                termine el tiempo.
+            </p>
+
+            <h2>Controles</h2>
+
+            <p>WASD o flechas: movimiento.</p>
+
+            <p>E: interactuar.</p>
+
+            <p>
+                En celulares utiliza los controles táctiles.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONFIGURACIÓN -->
+
+    <section id="pantalla-configuracion"
+             class="pantalla"
+             hidden>
+
+        <header class="barra-superior">
+
+            <button onclick="volverMenu()">
+                ← Volver
+            </button>
+
+            <h2>CONFIGURACIÓN</h2>
+
+        </header>
+
+        <div class="opciones-personaje">
+
+            <label for="calidad">
+                Calidad gráfica
+            </label>
+
+            <select id="calidad">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta</option>
+            </select>
+
+            <label for="volumen">Volumen</label>
+
+            <input id="volumen"
+                   type="range"
+                   min="0"
+                   max="100"
+                   value="70">
+
+            <button onclick="guardarConfiguracion()">
+                GUARDAR
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULTADOS -->
+
+    <section id="pantalla-resultados"
+             class="pantalla"
+             hidden>
+
+        <h1>RESULTADOS</h1>
+
+        <h2 id="resultado-plato"></h2>
+
+        <div id="resultado-puntuacion"></div>
+
+        <div id="evaluacion-jurado"></div>
+
+        <div id="clasificacion"></div>
+
+        <div id="recompensa"></div>
+
+        <button id="siguiente-nivel"
+                onclick="avanzarNivel()"
+                hidden>
+
+            SIGUIENTE NIVEL
+
+        </button>
+
+        <button onclick="volverMenu()">
+            VOLVER AL MENÚ
+        </button>
+
+    </section>
+
+
+    <!-- CONFIRMACIÓN DE SALIDA -->
+
+    <dialog id="dialogo-salida">
+
+        <h2>¿Abandonar competencia?</h2>
+
+        <p>Perderás el progreso de esta ronda.</p>
+
+        <button onclick="confirmarSalida()">
+            ABANDONAR
+        </button>
+
+        <button onclick="cancelarSalida()">
+            CONTINUAR JUGANDO
+        </button>
+
+    </dialog>
+
+
     <script type="module" src="game.js"></script>
 
 </body>
+
 </html>
