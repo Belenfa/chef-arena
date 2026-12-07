@@ -1,0 +1,386 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #141518;
+    color: #f6f1e8;
+    font: 16px system-ui, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.pantalla {
+    padding: 20px;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    color: #e5bd75;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 76px);
+    letter-spacing: .08em;
+}
+
+button, a {
+    display: inline-block;
+    background: #28282b;
+    color: #ffe0a0;
+    border: 1px solid #927343;
+    border-radius: 8px;
+    padding: 12px 18px;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover, a:hover {
+    background: #59452b;
+}
+
+button:disabled {
+    opacity: .45;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #202126;
+    padding: 12px 18px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+header h2, header p {
+    margin: 0;
+}
+
+/* MENÚ PRINCIPAL */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at top,
+        #493523,
+        #141518 65%
+    );
+}
+
+nav {
+    display: grid;
+    gap: 12px;
+    width: min(340px, 100%);
+    margin: 20px;
+}
+
+nav a:first-child {
+    background: #d9ac58;
+    color: #16120c;
+    font-weight: bold;
+}
+
+/* PERSONALIZACIÓN */
+
+.personalizacion {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+}
+
+.form {
+    display: grid;
+    gap: 12px;
+    background: #24252a;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+label {
+    display: grid;
+    gap: 5px;
+}
+
+input, select {
+    background: #141518;
+    color: white;
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    width: 100%;
+}
+
+#personaje-3d {
+    height: 65vh;
+    min-height: 320px;
+}
+
+canvas {
+    display: block;
+}
+
+/* ESCENARIO DEL JUEGO */
+
+#zona-juego {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 12px;
+}
+
+.vista {
+    position: relative;
+    min-width: 0;
+}
+
+#escenario-3d {
+    height: 60vh;
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* RECETA AL COSTADO */
+
+#panel-receta {
+    background: #24252a;
+    border: 1px solid #927343;
+    border-radius: 12px;
+    padding: 15px;
+    overflow: auto;
+}
+
+#panel-receta h2 {
+    margin: 8px 0;
+}
+
+#panel-receta ul {
+    list-style: none;
+    padding: 0;
+}
+
+#panel-receta li {
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+#panel-receta ul li:before {
+    content: '○ ';
+    color: #aaa;
+}
+
+#panel-receta ul li.recogido:before {
+    content: '✓ ';
+    color: #68d69a;
+}
+
+.recogido {
+    color: #68d69a;
+}
+
+/* TEMPORIZADOR GENERAL */
+
+#temporizador {
+    font-size: 36px;
+    color: #ffe0a0;
+    font-variant-numeric: tabular-nums;
+}
+
+.urgente {
+    color: #ff6464 !important;
+}
+
+/* NOTIFICACIONES */
+
+#notificacion,
+#ayuda-interaccion {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111e;
+    padding: 9px;
+    border-radius: 8px;
+    text-align: center;
+    pointer-events: none;
+    max-width: 95%;
+    width: max-content;
+}
+
+#notificacion {
+    bottom: 58px;
+    color: #ffe0a0;
+}
+
+/* INVENTARIO Y PREPARACIONES */
+
+section#panel-acciones,
+section#panel-coccion,
+#inventario {
+    background: #24252a;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 10px;
+}
+
+#ingredientes,
+#acciones-disponibles {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ingrediente {
+    padding: 10px;
+    border: 1px solid #666;
+    border-radius: 8px;
+}
+
+.preparado, .lista {
+    border-color: #68d69a !important;
+}
+
+.quemado, .quemada {
+    border-color: #ff6464 !important;
+}
+
+/* COCCIÓN, TIENDA Y NIVELES */
+
+#temporizadores-coccion,
+#productos-tienda,
+#lista-niveles {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+    gap: 12px;
+}
+
+.tarjeta-coccion,
+.producto-tienda,
+.tarjeta-nivel {
+    background: #202126;
+    border: 1px solid #555;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.barra-coccion {
+    height: 10px;
+    background: #444;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+.progreso-coccion {
+    height: 100%;
+    background: #e4a04b;
+}
+
+.lista .progreso-coccion {
+    background: #68d69a;
+}
+
+.quemada .progreso-coccion {
+    background: #ff6464;
+}
+
+.tiempo-coccion {
+    font-size: 24px;
+}
+
+/* CONTROLES */
+
+#controles-moviles {
+    display: none;
+    touch-action: none;
+}
+
+dialog {
+    background: #24252a;
+    color: white;
+    border: 1px solid #927343;
+    border-radius: 12px;
+}
+
+dialog::backdrop {
+    background: #000a;
+}
+
+#pantalla-resultados {
+    text-align: center;
+}
+
+#fin-compras {
+    margin-top: 12px;
+    background: #35583d;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 760px) {
+
+    .pantalla {
+        padding: 8px;
+    }
+
+    .personalizacion {
+        grid-template-columns: 1fr;
+    }
+
+    #zona-juego {
+        grid-template-columns: minmax(0, 1fr) 135px;
+        gap: 5px;
+    }
+
+    #panel-receta {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    #panel-receta li {
+        font-size: 11px;
+    }
+
+    #panel-receta h2 {
+        font-size: 16px;
+    }
+
+    #escenario-3d {
+        height: 48vh;
+    }
+
+    #controles-moviles {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        margin: 8px;
+    }
+
+    #controles-moviles button {
+        padding: 10px;
+        touch-action: none;
+    }
+}
+
+@media (pointer: coarse) {
+
+    #controles-moviles {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+    }
+}
