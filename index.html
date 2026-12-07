@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="menu-principal" class="menu">
+
+        <div class="logo">👨‍🍳</div>
+
+        <h1>CHEF ARENA</h1>
+
+        <p class="subtitulo">
+            La gran competencia culinaria
+        </p>
+
+        <p class="descripcion">
+            Busca tus ingredientes, prepara tu plato,
+            compite contra otros chefs y demuestra
+            que eres el mejor.
+        </p>
+
+        <div class="botones">
+
+            <button class="boton-principal" onclick="iniciarJuego()">
+                ▶ JUGAR
+            </button>
+
+            <button onclick="seleccionarPersonaje()">
+                👤 SELECCIONAR PERSONAJE
+            </button>
+
+            <button onclick="mostrarNiveles()">
+                🏆 NIVELES
+            </button>
+
+            <button onclick="mostrarInstrucciones()">
+                📖 CÓMO JUGAR
+            </button>
+
+            <button onclick="mostrarConfiguracion()">
+                ⚙ CONFIGURACIÓN
+            </button>
+
+        </div>
+
+        <footer>
+            Chef Arena | Versión 0.1
+        </footer>
+
+    </main>
+
+    <!-- Pantalla del videojuego -->
+
+    <section id="pantalla-juego" hidden>
+
+        <div id="informacion-juego">
+
+            <h2 id="nivel">Nivel 1</h2>
+
+            <p id="temporizador">
+                Tiempo: 05:00
+            </p>
+
+            <p id="receta">
+                Plato asignado: Pendiente
+            </p>
+
+            <p id="participantes">
+                Participantes: 4
+            </p>
+
+        </div>
+
+        <div id="escenario-3d"></div>
+
+        <div id="inventario">
+
+            <h3>🛒 Mi carrito</h3>
+
+            <div id="ingredientes"></div>
+
+        </div>
+
+        <div id="controles-moviles">
+
+            <button id="arriba">▲</button>
+
+            <div>
+                <button id="izquierda">◀</button>
+                <button id="abajo">▼</button>
+                <button id="derecha">▶</button>
+            </div>
+
+            <button id="interactuar">
+                Recoger ingrediente
+            </button>
+
+        </div>
+
+        <button onclick="volverMenu()">
+            Volver al menú
+        </button>
+
+    </section>
+
+    <script type="module" src="game.js"></script>
+
+</body>
+</html>
