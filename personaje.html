@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Personalizar chef | Chef Arena</title>
+
+    <link rel="stylesheet" href="arena-v03.css">
+
+</head>
+
+<body data-page="personaje">
+
+    <main id="menu-principal" hidden></main>
+
+    <section id="pantalla-personaje"
+             class="pantalla"
+             hidden>
+
+        <!-- ENCABEZADO -->
+
+        <header>
+
+            <a href="index.html">
+                ← VOLVER AL MENÚ
+            </a>
+
+            <h2>PERSONALIZAR CHEF</h2>
+
+            <span>
+                🪙 <b class="saldo">500</b>
+            </span>
+
+        </header>
+
+
+        <div class="personalizacion">
+
+
+            <!-- PERSONAJE DE CUERPO COMPLETO -->
+
+            <div>
+
+                <div id="personaje-3d"></div>
+
+                <div style="text-align:center;
+                            padding:15px;">
+
+                    <button onclick="girarPersonaje(-1)">
+                        ↶
+                    </button>
+
+                    <span>Girar personaje</span>
+
+                    <button onclick="girarPersonaje(1)">
+                        ↷
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- OPCIONES DE PERSONALIZACIÓN -->
+
+            <div class="form">
+
+                <h2>Diseña tu chef</h2>
+
+                <label>
+
+                    Nombre del chef
+
+                    <input id="nombre-chef"
+                           maxlength="20"
+                           placeholder="Escribe tu nombre">
+
+                </label>
+
+
+                <label>
+
+                    Personaje
+
+                    <select id="genero">
+
+                        <option value="masculino">
+                            Masculino
+                        </option>
+
+                        <option value="femenino">
+                            Femenino
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    Tono de piel
+
+                    <select id="piel">
+
+                        <option value="#f1c7a5">
+                            Claro
+                        </option>
+
+                        <option value="#c9956c">
+                            Medio
+                        </option>
+
+                        <option value="#925e3d">
+                            Moreno
+                        </option>
+
+                        <option value="#573521">
+                            Oscuro
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    Color de cabello
+
+                    <select id="cabello">
+
+                        <option value="#201810">
+                            Negro
+                        </option>
+
+                        <option value="#69452d">
+                            Castaño
+                        </option>
+
+                        <option value="#d7b46a">
+                            Rubio
+                        </option>
+
+                        <option value="#963e24">
+                            Pelirrojo
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    Uniforme
+
+                    <select id="uniforme">
+
+                        <option value="#ffffff">
+                            Blanco clásico
+                        </option>
+
+                        <option value="#222222">
+                            Negro elegante
+                        </option>
+
+                        <option value="#a62e35">
+                            Rojo profesional
+                        </option>
+
+                        <option value="#254b83">
+                            Azul profesional
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    Gorro de chef
+
+                    <select id="gorro">
+
+                        <option value="clasico">
+                            Clásico
+                        </option>
+
+                        <option value="moderno">
+                            Moderno
+                        </option>
+
+                        <option value="ninguno">
+                            Sin gorro
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <button onclick="guardarPersonaje()">
+
+                    GUARDAR PERSONAJE
+
+                </button>
+
+
+                <a href="tienda.html">
+
+                    COMPRAR UNIFORMES
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script type="module" src="arena-v03.js"></script>
+
+</body>
+
+</html>
