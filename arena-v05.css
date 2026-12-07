@@ -1,0 +1,127 @@
+
+@import url("./arena-v03.css");
+
+:root {
+    --oro: #e4b76a;
+    --fondo: #14171b;
+    --panel: #22272e;
+    --verde: #68d69a;
+}
+
+body {
+    background: var(--fondo);
+}
+
+header {
+    background: linear-gradient(120deg,#292e35,#1b1e23);
+}
+
+#zona-juego {
+    grid-template-columns: minmax(0,1fr) 280px;
+    align-items: start;
+}
+
+#escenario-3d {
+    height: 70vh;
+    min-height: 320px;
+    border: 1px solid #8d754d;
+    border-radius: 12px;
+}
+
+.vista {
+    align-self: start;
+}
+
+#panel-receta {
+    max-height: 70vh;
+    background: #22272e;
+}
+
+#panel-acciones,
+#panel-coccion,
+#inventario {
+    background: var(--panel);
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+#acciones-disponibles button {
+    background: var(--oro);
+    color: #161616;
+    font-weight: bold;
+}
+
+.categoria-profesional {
+    grid-column: 1 / -1;
+    background: #20242a;
+    border: 1px solid #806b48;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.subniveles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(85px,1fr));
+    gap: 8px;
+}
+
+.subniveles button {
+    min-height: 65px;
+}
+
+.subniveles .superado {
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+#panel-emplatado {
+    padding: 16px;
+    margin-top: 12px;
+    border-radius: 12px;
+    background: #22272e;
+    border: 1px solid #806b48;
+}
+
+#panel-emplatado button {
+    margin: 4px;
+}
+
+#estado-plato {
+    color: var(--verde);
+}
+
+#evaluacion-jurado {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+#clasificacion {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+@media(max-width:760px) {
+
+    #zona-juego {
+        grid-template-columns: minmax(0,1fr) 135px;
+    }
+
+    #escenario-3d {
+        height: 48vh;
+    }
+
+    #panel-receta {
+        max-height: 48vh;
+        padding: 8px;
+    }
+
+    .subniveles {
+        grid-template-columns: repeat(5,1fr);
+    }
+
+    .subniveles button {
+        padding: 6px;
+        font-size: 12px;
+    }
+}
