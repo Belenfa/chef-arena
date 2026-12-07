@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Competencia | Chef Arena</title>
+
+    <link rel="stylesheet" href="arena-v03.css">
+</head>
+
+<body data-page="jugar">
+
+    <main id="menu-principal" hidden></main>
+
+    <section id="pantalla-juego" class="pantalla" hidden>
+
+        <!-- INFORMACIÓN DE LA COMPETENCIA -->
+
+        <header id="informacion-juego">
+
+            <div>
+                <h2 id="nivel">Nivel 1</h2>
+                <p id="fase">Selección de ingredientes</p>
+            </div>
+
+            <strong id="temporizador">01:00</strong>
+
+            <span id="participantes">
+                4 participantes
+            </span>
+
+            <button onclick="solicitarSalida()">
+                Salir
+            </button>
+
+        </header>
+
+
+        <!-- ESCENARIO Y RECETA -->
+
+        <div id="zona-juego">
+
+            <div class="vista">
+
+                <div id="escenario-3d"></div>
+
+                <div id="notificacion" hidden></div>
+
+                <div id="mensaje-fase" hidden></div>
+
+                <div id="ayuda-interaccion">
+                    WASD para caminar · E para interactuar
+                </div>
+
+            </div>
+
+
+            <!-- RECETA PERMANENTE -->
+
+            <aside id="panel-receta">
+
+                <small>PLATO ASIGNADO</small>
+
+                <h2 id="receta"></h2>
+
+                <h3>Ingredientes</h3>
+
+                <ul id="lista-receta"></ul>
+
+                <p id="progreso-receta"></p>
+
+                <h3>Preparación</h3>
+
+                <ol id="pasos-receta"></ol>
+
+            </aside>
+
+        </div>
+
+
+        <!-- CONTROLES PARA CELULAR -->
+
+        <div id="controles-moviles">
+
+            <button id="arriba">▲</button>
+
+            <div>
+
+                <button id="izquierda">◀</button>
+
+                <button id="abajo">▼</button>
+
+                <button id="derecha">▶</button>
+
+            </div>
+
+            <button id="interactuar">
+                INTERACTUAR
+            </button>
+
+        </div>
+
+
+        <!-- FINALIZAR COMPRAS -->
+
+        <button id="fin-compras"
+                onclick="finCompras()"
+                hidden>
+
+            TODOS LOS INGREDIENTES LISTOS
+            · IR A COCINAR
+
+        </button>
+
+
+        <!-- ACCIONES DE PREPARACIÓN -->
+
+        <section id="panel-acciones" hidden>
+
+            <h3 id="titulo-acciones">
+                Preparación de alimentos
+            </h3>
+
+            <div id="acciones-disponibles"></div>
+
+        </section>
+
+
+        <!-- TEMPORIZADORES INDIVIDUALES -->
+
+        <section id="panel-coccion" hidden>
+
+            <h3>Preparaciones en curso</h3>
+
+            <div id="temporizadores-coccion"></div>
+
+        </section>
+
+
+        <!-- INVENTARIO -->
+
+        <section id="inventario">
+
+            <h3>Mis ingredientes</h3>
+
+            <div id="ingredientes"></div>
+
+        </section>
+
+
+        <!-- ENTREGAR AL JURADO -->
+
+        <button id="entregar-plato"
+                onclick="entregarPlato()"
+                hidden>
+
+            ENTREGAR PLATO AL JURADO
+
+        </button>
+
+    </section>
+
+
+    <!-- RESULTADOS DE LA COMPETENCIA -->
+
+    <section id="pantalla-resultados"
+             class="pantalla"
+             hidden>
+
+        <h1>RESULTADOS</h1>
+
+        <h2 id="resultado-plato"></h2>
+
+        <h2 id="resultado-puntuacion"></h2>
+
+        <p id="evaluacion-jurado"></p>
+
+        <p id="clasificacion"></p>
+
+        <p id="recompensa"></p>
+
+        <button id="siguiente-nivel"
+                onclick="avanzarNivel()">
+
+            SIGUIENTE NIVEL
+
+        </button>
+
+        <a href="index.html">
+            VOLVER AL MENÚ
+        </a>
+
+    </section>
+
+
+    <!-- CONFIRMACIÓN DE SALIDA -->
+
+    <dialog id="dialogo-salida">
+
+        <h2>¿Abandonar competencia?</h2>
+
+        <p>Perderás el progreso de esta ronda.</p>
+
+        <button onclick="confirmarSalida()">
+            ABANDONAR
+        </button>
+
+        <button onclick="cancelarSalida()">
+            CONTINUAR JUGANDO
+        </button>
+
+    </dialog>
+
+
+    <script type="module" src="arena-v03.js"></script>
+
+</body>
+
+</html>
